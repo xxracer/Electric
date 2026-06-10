@@ -1,4 +1,3 @@
-/* Reset + shared utilities only. Theme tokens live in each model's layout. */
 @import "tailwindcss";
 
 html {

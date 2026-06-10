@@ -1,0 +1,96 @@
+/* ============================================================
+   EXAMPLE C  —  Practice Note
+   Sober, like a serious professional services firm. Off-white
+   paper, deep ink, single muted accent. The "this is a memo from
+   your counsel" aesthetic. Audience: business owners who want
+   a firm, not a brand.
+   ============================================================ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F5F2EC;        /* warm paper */
+  --color-bg-2: #EBE7DE;      /* slightly darker paper */
+  --color-paper: #FBF8F2;     /* lightest card */
+  --color-ink: #1A1F2A;       /* near-black ink */
+  --color-ink-2: #2A3142;
+  --color-text: #1A1F2A;
+  --color-text-soft: #4A5266;
+  --color-text-mute: #7A8090;
+  --color-rule: #D8D2C4;
+  --color-rule-strong: #B8B0A0;
+  --color-accent: #1F3D5C;    /* deep petroleum blue */
+  --color-accent-2: #162B43;
+  --color-warn: #8A5A2B;      /* muted sienna, no neon */
+  --color-good: #4A6B4A;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+body.exC {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-feature-settings: "ss01";
+}
+
+.font-display { font-family: var(--font-display); font-feature-settings: "ss01"; }
+.font-mono { font-family: var(--font-mono); }
+
+/* Display — serif, restrained, like a law firm masthead */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  font-variation-settings: "opsz" 144, "SOFT" 0;
+}
+
+/* Roman display, also serif */
+.display-roman {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  font-variation-settings: "opsz" 144, "SOFT" 0;
+}
+
+/* Small caps label */
+.label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--color-text-soft);
+}
+
+/* Reference mark — like a footnote anchor */
+.ref {
+  font-family: var(--font-display);
+  font-size: 0.7em;
+  vertical-align: super;
+  color: var(--color-accent);
+}
+
+/* Hairline rule */
+.hair {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.exC ::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Subtle paper texture, very faint */
+.paper-tex {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(circle at 25% 15%, rgba(26, 31, 42, 0.012) 0%, transparent 50%),
+    radial-gradient(circle at 75% 85%, rgba(26, 31, 42, 0.012) 0%, transparent 50%);
+}

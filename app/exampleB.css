@@ -1,0 +1,84 @@
+/* ============================================================
+   EXAMPLE B  —  Human Expert
+   Warm cream, forest green, big photos of people. The "you are
+   talking to a person" direction. Soft typography, gentle pacing.
+   Audience: small business owners who want a person, not a platform.
+   ============================================================ */
+
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F5F1E8;        /* warm cream */
+  --color-bg-2: #EBE3D2;      /* slightly deeper warm */
+  --color-bg-3: #DDD0B7;
+  --color-ink: #1A2B22;        /* forest dark */
+  --color-ink-soft: #4A5A4F;
+  --color-text-soft: #6B7568;
+  --color-rule: #C8BDA0;
+  --color-rule-soft: #D8CFB6;
+  --color-accent: #2F6B3A;     /* forest green */
+  --color-accent-2: #234F2B;
+  --color-warm: #B86F3C;       /* warm rust accent */
+  --color-paper: #FBF7EE;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+body.exB {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-feature-settings: "ss01", "cv11";
+}
+
+.font-display { font-family: var(--font-display); font-feature-settings: "ss01"; }
+
+/* Big, soft display type */
+.display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.022em;
+  line-height: 0.96;
+}
+
+.exB ::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Photo warm tone */
+.photo-warm {
+  filter: contrast(1.02) saturate(0.95);
+}
+
+/* Soft card with hand-cut feel */
+.card-soft {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-soft);
+  border-radius: 2px 18px 2px 18px / 18px 2px 18px 2px;
+}
+
+.card-soft-2 {
+  background: var(--color-bg);
+  border: 1px solid var(--color-rule-soft);
+  border-radius: 18px 2px 18px 2px / 2px 18px 2px 18px;
+}
+
+/* Hand-drawn underline */
+.hand-underline {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 8' preserveAspectRatio='none'><path d='M0 5 Q 25 1, 50 4 T 100 3' stroke='%23B86F3C' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 100% 0.4em;
+  padding-bottom: 0.18em;
+}
+
+/* Soft fade in for the hero photo */
+@keyframes soft-in {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: scale(1); }
+}
+.soft-in {
+  animation: soft-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
