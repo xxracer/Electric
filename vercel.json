@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/a", "destination": "/a" },
+    { "source": "/b", "destination": "/b" },
+    { "source": "/c", "destination": "/c" },
+    { "source": "/gallery", "destination": "/gallery" }
+  ]
+}

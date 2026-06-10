@@ -1,0 +1,26 @@
+/* Modelo C — Suizo / brutalista, Inter 900, sin sombras, esquinas 0, reglas gruesas */
+@theme {
+  --color-paper: #fafaf5;
+  --color-ink: #000000;
+  --color-ink-2: #1a1a1a;
+  --color-red: #dc2626;
+  --color-yellow: #facc15;
+
+  --font-display: var(--font-inter);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono);
+}
+
+body { background: var(--color-paper); }
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+@keyframes row-reveal {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-row { animation: row-reveal 0.4s ease-out forwards; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-row { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

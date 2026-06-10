@@ -1,0 +1,15 @@
+/* Reset + shared utilities only. Theme tokens live in each model's layout. */
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 80px;
+}
