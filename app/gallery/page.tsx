@@ -1,8 +1,8 @@
 export default function Gallery() {
   const models = [
     {
-      href: "/a",
-      label: "Model A",
+      href: "/exampleA",
+      label: "Example A",
       code: "01",
       name: "Command Center",
       desc: "Data dashboard · Live counters · Sparklines · Ticker",
@@ -11,8 +11,8 @@ export default function Gallery() {
       surface: "bg-brand-deep text-white",
     },
     {
-      href: "/b",
-      label: "Model B",
+      href: "/exampleB",
+      label: "Example B",
       code: "02",
       name: "Bold Bento",
       desc: "Bento grid · Solid color blocks · Duotone photo · Counter",
@@ -21,8 +21,8 @@ export default function Gallery() {
       surface: "bg-cream text-ink",
     },
     {
-      href: "/c",
-      label: "Model C",
+      href: "/exampleC",
+      label: "Example C",
       code: "03",
       name: "Swiss / Brutalist",
       desc: "Strict grid · Thick rules · Tabular data · No shadows",

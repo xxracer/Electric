@@ -4,13 +4,13 @@ A Next.js 16 + React 19 + Tailwind v4 project that ships **three completely diff
 
 **Live at:**
 - `/` → redirects to `/gallery` (entry point)
-- `/a` → **Model A** — Data dashboard / command-center (deep blue + cyan, live counters, sparklines, ticker)
-- `/b` → **Model B** — Bold + bento grid (Space Grotesk, cream / ink / lime / coral, solid color blocks, duotone photo)
-- `/c` → **Model C** — Swiss / brutalist (Inter Black, paper / ink / red / yellow, strict 12-col grid, thick rules, no shadows)
-- `/gallery` → index page that previews all 3 models side-by-side
+- `/exampleA` → **Example A** — Data dashboard / command-center (deep blue + cyan, live counters, sparklines, ticker)
+- `/exampleB` → **Example B** — Bold + bento grid (Space Grotesk, cream / ink / lime / coral, solid color blocks, duotone photo)
+- `/exampleC` → **Example C** — Swiss / brutalist (Inter Black, paper / ink / red / yellow, strict 12-col grid, thick rules, no shadows)
+- `/gallery` → index page that previews all 3 examples side-by-side
 - `/api/lead` → shared form submission endpoint (used by all 3)
 
-All three models share:
+All three examples share:
 - The same copy (in `content/copy.ts`)
 - The same form fields and validation
 - The same `/api/lead` backend
@@ -44,15 +44,15 @@ git push -u origin main
 4. Click **Deploy**
 5. Your site is live at `electric-bill-audit.vercel.app`
 
-**To deploy each model as its own Vercel project (recommended for showing the client):**
-1. Import the same repo 3 times as 3 different projects: `eba-model-a`, `eba-model-b`, `eba-model-c`
+**To deploy each example as its own Vercel project (recommended for showing the client):**
+1. Import the same repo 3 times as 3 different projects: `eba-example-a`, `eba-example-b`, `eba-example-c`
 2. For each project, override the **Build & Development Settings** → set the **Root Directory** if needed (default `/`)
 3. For each project, optionally add a rewrite in **Project Settings → Domains** to map a subdomain (when you have a custom domain)
 
 **Once you have a custom domain**, the easiest setup is to map:
-- `a.yourdomain.com` → `/a`
-- `b.yourdomain.com` → `/b`
-- `c.yourdomain.com` → `/c`
+- `a.yourdomain.com` → `/exampleA`
+- `b.yourdomain.com` → `/exampleB`
+- `c.yourdomain.com` → `/exampleC`
 - `yourdomain.com` → `/gallery`
 
 Vercel supports this with rewrites in `vercel.json` (already in the repo) plus domain configuration in the dashboard.
@@ -95,20 +95,20 @@ app/
 ├── layout.tsx              model-agnostic root (html/body only)
 ├── page.tsx                redirects / → /gallery
 ├── globals.css             reset + shared utilities
-├── a/
-│   ├── layout.tsx          Model A theme + Inter / JetBrains fonts
-│   ├── a.css               Model A tokens + keyframes
-│   ├── page.tsx            assembles Model A
+├── exampleA/
+│   ├── layout.tsx          Example A theme + Inter / JetBrains fonts
+│   ├── a.css               Example A tokens + keyframes
+│   ├── page.tsx            assembles Example A
 │   └── components/         LiveRate, BillScanner, RiskBars, BillDrop, Navbar, Footer, LeadForm, GridBackground
-├── b/
-│   ├── layout.tsx          Model B theme + Space Grotesk
-│   ├── b.css               Model B tokens + keyframes
-│   ├── page.tsx            assembles Model B
+├── exampleB/
+│   ├── layout.tsx          Example B theme + Space Grotesk
+│   ├── b.css               Example B tokens + keyframes
+│   ├── page.tsx            assembles Example B
 │   └── components-b/       HeroB, ScanB, ServicesB, FinalB, NavB, FooterB, CTAFormB
-├── c/
-│   ├── layout.tsx          Model C theme + Inter + JetBrains Mono
-│   ├── c.css               Model C tokens
-│   ├── page.tsx            assembles Model C
+├── exampleC/
+│   ├── layout.tsx          Example C theme + Inter + JetBrains Mono
+│   ├── c.css               Example C tokens
+│   ├── page.tsx            assembles Example C
 │   └── components-c/       HeroC, ScanC, ServicesC, FinalC, NavC, FooterC, CTAFormC
 ├── gallery/
 │   └── page.tsx            index page
@@ -116,7 +116,7 @@ app/
 
 content/
 ├── copy.ts                 shared text content
-└── services.tsx            (legacy — Model A only)
+└── services.tsx            (legacy — Example A only)
 
 public/
 └── images/                 4 placeholder photos
@@ -130,4 +130,4 @@ vercel.json                 rewrites for routing
 - **Copy shared** — change once, applies everywhere
 - **API shared** — same `/api/lead` endpoint for all 3
 - **Same repo** — 1 push, 3 deploys
-- **Easy to extend** — add a `Model D` by creating `app/d/` + `components-d/`
+- **Easy to extend** — add an `Example D` by creating `app/exampleD/` + `components-d/`
